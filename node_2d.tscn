@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bg7ltyi86c13x"]
+
+[ext_resource type="PackedScene" uid="uid://j5wxgnygt3fl" path="res://пол храм.tscn" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D" unique_id=1505039576]
+
+[node name="Node2D" parent="." unique_id=1154304938 instance=ExtResource("1_wtcfe")]
+position = Vector2(-3, -3)
+
+[node name="Node2D2" parent="." unique_id=674413494 instance=ExtResource("1_wtcfe")]
+position = Vector2(404, -3)
+
+[node name="Node2D3" parent="." unique_id=1106718100 instance=ExtResource("1_wtcfe")]
+position = Vector2(810, -3)

@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvh4wciwv2vqv"]
+
+[ext_resource type="Script" uid="uid://ca30bn5uhih1t" path="res://menu_in_game.gd" id="1_qr030"]
+[ext_resource type="Texture2D" uid="uid://bnqani4aa0yr6" path="res://Sprites/New Piskel (6).png" id="2_lfh8n"]
+
+[node name="Menu_in_game" type="Node"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("1_qr030")
+
+[node name="Resume" type="Button" parent="CanvasLayer"]
+offset_left = 826.0
+offset_top = 212.0
+offset_right = 1049.0
+offset_bottom = 300.0
+text = "Продолжить"
+
+[node name="Settings" type="Button" parent="CanvasLayer"]
+offset_left = 827.0
+offset_top = 367.0
+offset_right = 1050.0
+offset_bottom = 455.0
+text = "Настройки"
+
+[node name="Exit" type="Button" parent="CanvasLayer"]
+offset_left = 830.0
+offset_top = 523.0
+offset_right = 1053.0
+offset_bottom = 611.0
+text = "Выход"
+
+[node name="Achivments" type="Button" parent="CanvasLayer"]
+offset_left = 662.0
+offset_top = 617.0
+offset_right = 806.0
+offset_bottom = 674.0
+text = "Достижения"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -6.0
+offset_top = 2.0
+offset_right = 1928.0
+offset_bottom = 980.0
+texture = ExtResource("2_lfh8n")
+
+[connection signal="pressed" from="CanvasLayer/Resume" to="CanvasLayer" method="_on_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/Settings" to="CanvasLayer" method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/Exit" to="CanvasLayer" method="_on_exit_pressed"]
+[connection signal="pressed" from="CanvasLayer/Achivments" to="CanvasLayer" method="_on_achivments_pressed"]

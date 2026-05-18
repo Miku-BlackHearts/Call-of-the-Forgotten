@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://n3eq24vuh7dg"]
+
+[ext_resource type="PackedScene" uid="uid://d3ioqwc23mf3k" path="res://player.tscn" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://x1xk6yhy2jf2" path="res://Sprites/Начальная платформа.png" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://dx1kiibwdfk6e" path="res://шипы.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://co25aj6yrdi1v" path="res://блок.tscn" id="6_d21ai"]
+[ext_resource type="PackedScene" uid="uid://b3pa32hj2k88u" path="res://блоки.tscn" id="6_kdubu"]
+[ext_resource type="Texture2D" uid="uid://csppa3lf3rmtp" path="res://Sprites/New Piskel (5).png" id="7_d21ai"]
+[ext_resource type="PackedScene" uid="uid://j5wxgnygt3fl" path="res://пол храм.tscn" id="7_gkhgd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(1824.13, 635.724)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(640, 635.026)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(638.435, 623.005)
+
+[node name="MainScene" type="Node2D" unique_id=1838497830]
+position = Vector2(31, 113)
+metadata/_edit_horizontal_guides_ = [-1462.0]
+
+[node name="Начальная платформа" type="StaticBody2D" parent="." unique_id=1977815169]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(-93, 356)
+scale = Vector2(0.740625, 0.59375)
+
+[node name="NewPiskel(1)3" type="Sprite2D" parent="Начальная платформа" unique_id=391274756]
+position = Vector2(-6.75106, 0)
+texture = ExtResource("2_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Начальная платформа" unique_id=209258181]
+position = Vector2(582.615, -2.13794)
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="Начальная платформа3" type="StaticBody2D" parent="." unique_id=1237245962]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(774, 371)
+scale = Vector2(0.734375, 0.603125)
+
+[node name="NewPiskel(1)2" type="Sprite2D" parent="Начальная платформа3" unique_id=2139618701]
+position = Vector2(1.36182, -18.2384)
+texture = ExtResource("2_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Начальная платформа3" unique_id=2053131088]
+position = Vector2(0, -15.7513)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Начальная платформа2" type="StaticBody2D" parent="." unique_id=1024432626]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(329, 321.56)
+scale = Vector2(0.639063, 0.59375)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Начальная платформа2" unique_id=316322109]
+position = Vector2(7.82385, 62.798)
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[node name="NewPiskel(1)" type="Sprite2D" parent="Начальная платформа2" unique_id=1144774931]
+position = Vector2(6.25918, 54.6358)
+texture = ExtResource("2_epypp")
+
+[node name="ship" parent="." unique_id=293144978 instance=ExtResource("4_0hol4")]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(513, 118)
+scale = Vector2(0.554687, 0.5375)
+script = null
+
+[node name="блоки" parent="." unique_id=766852749 instance=ExtResource("6_kdubu")]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(325, 696)
+
+[node name="блоки2" parent="." unique_id=789337868 instance=ExtResource("6_kdubu")]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(1571, 694)
+
+[node name="блок2" parent="." unique_id=724623167 instance=ExtResource("6_d21ai")]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(407, -6)
+
+[node name="блок" parent="." unique_id=711387955 instance=ExtResource("6_d21ai")]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+position = Vector2(0, -6)
+
+[node name="Control" type="ParallaxBackground" parent="." unique_id=416780122]
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1023983554]
+offset_left = 6.0
+offset_top = -329.0
+offset_right = 2043.0
+offset_bottom = 886.0
+texture = ExtResource("7_d21ai")
+
+[node name="Node2D" parent="." unique_id=1058134607 instance=ExtResource("6_kdubu")]
+position = Vector2(321, 1086)
+
+[node name="Node2D2" parent="." unique_id=159463735 instance=ExtResource("6_kdubu")]
+position = Vector2(1574, 1086)
+
+[node name="player" parent="." unique_id=2062373704 instance=ExtResource("1_wtcfe")]
+z_index = 1
+position = Vector2(-210, 11)
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=965796237]
+position = Vector2(816, -82)
+scale = Vector2(1e-05, 1e-05)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Node2D4" parent="." unique_id=1330159417 instance=ExtResource("6_d21ai")]
+position = Vector2(814, -4)
+
+[node name="Node2D6" parent="." unique_id=1141394278 instance=ExtResource("6_d21ai")]
+position = Vector2(1221, -4)
+
+[node name="Node2D7" parent="." unique_id=406911703 instance=ExtResource("6_d21ai")]
+position = Vector2(1628, -6)
+
+[node name="Node2D8" parent="." unique_id=896198837 instance=ExtResource("6_d21ai")]
+position = Vector2(1703, -5)
+
+[node name="Node2D3" parent="." unique_id=62667076 instance=ExtResource("6_kdubu")]
+position = Vector2(2868, 1086)
+
+[node name="Node2D5" parent="." unique_id=865308417 instance=ExtResource("6_kdubu")]
+position = Vector2(2868, 694)
+
+[node name="Node2D9" parent="." unique_id=1154304938 instance=ExtResource("7_gkhgd")]
+position = Vector2(3515, 166)
+
+[node name="Node2D10" parent="." unique_id=281227935 instance=ExtResource("7_gkhgd")]
+position = Vector2(3515, 542)
+
+[node name="Node2D11" parent="." unique_id=853834463 instance=ExtResource("7_gkhgd")]
+position = Vector2(3515, 918)

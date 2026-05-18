@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://dx1kiibwdfk6e"]
+
+[ext_resource type="Script" uid="uid://dbyqgkihqis03" path="res://шипы.gd" id="1_266d7"]
+[ext_resource type="Texture2D" uid="uid://dkwanskvp38op" path="res://Sprites/шипы.png" id="1_aovoo"]
+[ext_resource type="Script" uid="uid://we12brt2rctv" path="res://area_2d2.gd" id="3_276xh"]
+[ext_resource type="Script" uid="uid://dj7472ua48gjy" path="res://area_2d3.gd" id="4_m1x1g"]
+[ext_resource type="Script" uid="uid://dxwekqb5onjc0" path="res://area_2d4.gd" id="5_a82ie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_266d7"]
+size = Vector2(671.5, 243)
+
+[node name="Spikes0" type="Node2D" groups=["Spikes"]]
+script = ExtResource("1_266d7")
+
+[node name="Spikes1" type="Sprite2D" parent="." groups=["Spikes"]]
+position = Vector2(1109, 496)
+texture = ExtResource("1_aovoo")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Spikes1" groups=["Spikes"]]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Spikes1/StaticBody2D" groups=["Spikes"]]
+position = Vector2(-51, 90)
+polygon = PackedVector2Array(-10, -8, 10, -8, -110, 230, 110, 230)
+
+[node name="Area2D" type="Area2D" parent="Spikes1/StaticBody2D" groups=["Spikes"]]
+process_mode = 3
+script = ExtResource("3_276xh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes1/StaticBody2D/Area2D" groups=["Spikes"]]
+position = Vector2(171.25, 200.5)
+shape = SubResource("RectangleShape2D_266d7")
+
+[node name="Spikes2" type="Sprite2D" parent="." groups=["Spikes"]]
+position = Vector2(1329, 496)
+texture = ExtResource("1_aovoo")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Spikes2" groups=["Spikes"]]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Spikes2/StaticBody2D" groups=["Spikes"]]
+position = Vector2(-51, 90)
+polygon = PackedVector2Array(-10, -8, 10, -8, -110, 230, 110, 230)
+
+[node name="Area2D" type="Area2D" parent="Spikes2/StaticBody2D" groups=["Spikes"]]
+position = Vector2(3, 0)
+script = ExtResource("4_m1x1g")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Spikes2/StaticBody2D/Area2D" groups=["Spikes"]]
+position = Vector2(-53, 91)
+polygon = PackedVector2Array(-10, -8, 10, -8, -110, 230, 110, 230)
+
+[node name="Spikes3" type="Sprite2D" parent="." groups=["Spikes"]]
+position = Vector2(1550, 496)
+texture = ExtResource("1_aovoo")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Spikes3" groups=["Spikes"]]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Spikes3/StaticBody2D" groups=["Spikes"]]
+position = Vector2(-51, 90)
+polygon = PackedVector2Array(-10, -8, 10, -8, -110, 230, 110, 230)
+
+[node name="Area2D" type="Area2D" parent="Spikes3/StaticBody2D" groups=["Spikes"]]
+script = ExtResource("5_a82ie")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Spikes3/StaticBody2D/Area2D" groups=["Spikes"]]
+position = Vector2(-50, 90)
+polygon = PackedVector2Array(-10, -8, 10, -8, -110, 230, 110, 230)
+
+[connection signal="body_entered" from="Spikes1/StaticBody2D/Area2D" to="." method="_on_area_2d_body_entered"]

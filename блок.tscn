@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://co25aj6yrdi1v"]
+
+[ext_resource type="Texture2D" uid="uid://bpiait3happh2" path="res://Sprites/блок.png" id="1_8bxqb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogdtx"]
+size = Vector2(732.845, 708.837)
+
+[node name="Node2D" type="Node2D" unique_id=903303644]
+
+[node name="блок" type="StaticBody2D" parent="." unique_id=1045751942]
+position = Vector2(1603, 316)
+scale = Vector2(0.554687, 0.5375)
+
+[node name="NewPiskel" type="Sprite2D" parent="блок" unique_id=1476752995]
+position = Vector2(16.6764, 85.5814)
+scale = Vector2(1.14789, 1.09884)
+texture = ExtResource("1_8bxqb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="блок" unique_id=774968148]
+position = Vector2(18.028225, 78.13956)
+shape = SubResource("RectangleShape2D_ogdtx")
